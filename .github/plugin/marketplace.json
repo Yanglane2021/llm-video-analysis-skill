@@ -1,0 +1,26 @@
+{
+  "name": "llm-video-analysis-skill",
+  "version": "0.3.1",
+  "owner": {
+    "name": "北京创智融维科技有限责任公司",
+    "url": "https://www.czrw.com.cn"
+  },
+  "repository": "https://github.com/Yanglane2021/llm-video-analysis-skill",
+  "skills": [
+    {
+      "name": "llm-video-analysis",
+      "displayName": "视频拆解云端分析 / Cloud Video Analysis",
+      "version": "0.3.1",
+      "path": "skills/llm-video-analysis",
+      "description": "Turn a public short video link into a timestamped breakdown with transcripts, keyframes, opening hooks, and shooting scripts via LLMAnalyzeVideo.",
+      "tags": [
+        "video-analysis",
+        "short-video",
+        "transcription",
+        "storyboard",
+        "shooting-script",
+        "marketing"
+      ]
+    }
+  ]
+}

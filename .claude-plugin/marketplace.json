@@ -1,0 +1,40 @@
+{
+  "name": "llm-video-analysis-skill",
+  "owner": {
+    "name": "北京创智融维科技有限责任公司",
+    "url": "https://www.czrw.com.cn"
+  },
+  "metadata": {
+    "description": "Cloud video analysis, speech transcription, timestamped scene breakdown, and shooting script drafting via LLMAnalyzeVideo.",
+    "version": "0.3.1",
+    "homepage": "https://www.czrw.com.cn",
+    "repository": "https://github.com/Yanglane2021/llm-video-analysis-skill"
+  },
+  "plugins": [
+    {
+      "name": "llm-video-analysis",
+      "source": "./",
+      "description": "Turn a public short video link into a timestamped breakdown with transcripts, keyframes, opening hooks, and shooting scripts.",
+      "version": "0.3.1",
+      "author": {
+        "name": "北京创智融维科技有限责任公司",
+        "url": "https://www.czrw.com.cn"
+      },
+      "homepage": "https://www.czrw.com.cn",
+      "repository": "https://github.com/Yanglane2021/llm-video-analysis-skill",
+      "keywords": [
+        "video-analysis",
+        "short-video",
+        "transcription",
+        "storyboard",
+        "shooting-script",
+        "keyframes",
+        "marketing-analysis",
+        "llm-video-analysis"
+      ],
+      "skills": [
+        "./skills/llm-video-analysis"
+      ]
+    }
+  ]
+}
