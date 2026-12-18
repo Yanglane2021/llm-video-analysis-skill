@@ -17,6 +17,7 @@ from .client import ApiClient, resource_id
 from .config import Config
 from .errors import SkillError
 from .local_draft import check_observations, instruction, prepare, resume, revision_id
+from .series import register_series, run_series
 from .store import CredentialStore, StateStore
 
 
@@ -89,6 +90,7 @@ def parser() -> argparse.ArgumentParser:
     )
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="command", required=True, parser_class=JsonParser)
+    register_series(commands)
     commands.add_parser("doctor")
     configure = commands.add_parser("configure")
     configure.add_argument("--base-url", required=True)
@@ -196,6 +198,8 @@ def run(args: argparse.Namespace, *, release_path: Path | None = None) -> dict[s
     )
     credentials = CredentialStore()
     api = ApiClient(config, state, credentials)
+    if args.command.startswith("series-"):
+        return run_series(api, args)
     if args.command == "draft-prepare":
         return prepare(api, resource_id(args.job_id), args.workspace)
     if args.command == "draft-instruction":

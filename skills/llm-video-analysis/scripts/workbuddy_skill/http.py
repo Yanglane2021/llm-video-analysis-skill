@@ -117,6 +117,9 @@ def require_success(
     code = (response or {}).get("code")
     body_status = (response or {}).get("status", status)
     messages = {
+        (409, "SERIES_CONFLICT"): ("Refresh the project and verify episode sources and budget.", None),
+        (404, "SERIES_NOT_FOUND"): ("Project unavailable for this account.", None),
+        (422, "SERIES_UNAVAILABLE"): ("The public series catalog could not be resolved.", None),
         (409, "DRAFT_MATERIALS_UNAVAILABLE"): (
             "Retained materials are unavailable for this job.",
             None,

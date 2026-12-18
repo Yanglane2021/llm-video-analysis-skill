@@ -165,6 +165,8 @@ class ApiClient:
 
     def submit(self, source_url: str, options: dict[str, Any]) -> dict[str, Any]:
         source = urlsplit(source_url)
+        if (source.hostname or "").rstrip(".") == "novelquickapp.com" and source.path.startswith("/s/"):
+            raise SkillError("SERIES_LINK_REQUIRED", "Use series-open for a Hongguo share.", 2)
         if (
             source.scheme not in ("http", "https")
             or not source.hostname

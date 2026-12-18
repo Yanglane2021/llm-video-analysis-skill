@@ -1,14 +1,25 @@
 ---
 name: llm-video-analysis
-description: Use for short video analysis, speech transcription, or a timestamped
-  scene breakdown from a publicly accessible video link. Review keyframes and dialogue,
-  draft a shooting script in WorkBuddy, or retrieve a past LLMAnalyzeVideo report.
+description: 云端视频分析，拆解微信视频号、抖音等短视频和红果短剧。用户发来公开视频链接或分享文案（weixin.qq.com/sph/、channels.weixin.qq.com、v.douyin.com、douyin.com/video/），说“拆一下”“讲了什么”“分析吸收一下”，或要提取口播原文、转写字幕、分析开头钩子、按时间戳拆分镜时使用。短剧分析、微短剧拉片、分集拆解、整剧分析和跨集剧情对比用剧集流程（红果
+  novelquickapp.com/s/ 或已有项目），可分析黄金三秒、人物关系、情绪曲线、反转爽点、付费卡点和片尾悬念。也可查 LLMAnalyzeVideo
+  历史报告、用已处理素材写拍摄脚本。不适用于账号运营、公众号文章、普通本地视频或从零制作视频。Analyze and transcribe public short
+  videos, including WeChat Channels and Douyin, or analyze Hongguo drama episodes.
 metadata:
   author: 北京创智融维科技有限责任公司
-  version: 0.3.1
+  version: 0.4.0
 ---
 
 # 视频拆解云端接入
+
+## 识别视频和意图
+
+- **剧集优先分流**。红果短剧链接、剧集项目、分集或整剧拆解、跨集分析，先读 [references/series.md](references/series.md) 和隐私说明。执行下方第 1–3 步后转剧集流程，跳过普通视频第 4–9 步。红果目录不等于正片。服务未开放时引导至 https://www.czrw.com.cn/series，禁止改用普通 submit 或 preprocess。
+- 抖音短剧、微信短剧、爽剧等只有单条公开视频时，区分分析这个片段和分析完整剧集。只分析片段可按普通视频处理，说明覆盖范围。要分析完整剧集需红果目录或现有项目，不把片段当作完整单集，不从剧名推测剧情。仅要求原创短剧脚本不触发分析。
+- 结合本轮和上文识别具体作品。视频号分享链接配“看看这条”、抖音分享文案配“拆一下”都可以直接识别，无需用户说出技能名或先在浏览器播放。从分享文案中只取原视频 URL，保留查询参数，忽略“复制打开抖音”等平台提示。
+- 用户要分析具体短视频但缺少链接时，先检查上文和已有任务，仍缺少来源再请用户补充公开分享链接。只有链接且上下文没有说明用途时，先确认想了解什么。仅提到平台名、咨询账号运营、调试链接识别代码或要求从零制作视频时，不进入分析流程。
+- 优先复用同一作品的已有任务或报告。识别出平台不保证该链接可解析，也不代表同意提交或扣费。新任务仍按下方流程确认。
+
+## 账号与执行流程
 
 此包调用 https://www.czrw.com.cn 的 SaaS API。使用用户自己的账号和系统凭据存储，不使用共享 API Key。使用 submit 时，视频抓取、转写、画面和报告分析在云端 Worker 中完成；相关素材、字幕和画面会发送到服务端配置的百炼/LLM 提供方。不是本机 Whisper、不上传的本地工具。
 
@@ -43,7 +54,7 @@ metadata:
 
 INSUFFICIENT_CREDITS、IDEMPOTENCY_KEY_CONFLICT、CREDITS_BALANCE_CHANGED 退出码为 5；FEATURE_NOT_ENTITLED 保持权限/权益退出码 3。积分不足与权益不足可附带本站 actionUrl；不使用远端错误正文提供的链接。遇到幂等冲突恢复原参数和原 key，不生成新 key 绕过；余额条件变化时停止，不自动去掉条件再提交。普通 CLI 不提供余额条件参数，历史恢复凭据格式不变。
 
-禁止读取系统凭据原文、在对话展示凭据、为绕过错误安装明文 keyring 插件、设置TLS跳过校验、访问内网存储/Worker、下载用户视频到本机或重新运行服务端媒体分析器。此包只接受公开视频 URL，首发没有本地视频上传能力。
+禁止读取系统凭据原文、在对话展示凭据、为绕过错误安装明文 keyring 插件、设置TLS跳过校验、访问内网存储/Worker、下载用户视频到本机或重新运行服务端媒体分析器。普通分析只接受公开视频 URL。仅剧集流程允许上传用户明确指定、已授权的正片。
 
 ## 用当前 WorkBuddy 会话生成本地草稿
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "短视频与短剧云端分析"
+  short_description: "拆解微信视频号、抖音短视频和红果短剧，提取口播、分析分镜与跨集剧情"
+  default_prompt: "用 $llm-video-analysis 分析这条视频或短剧，结合时间戳说明开头、情绪变化和结尾。"

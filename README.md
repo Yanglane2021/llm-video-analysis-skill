@@ -1,12 +1,21 @@
 # LLM Video Analysis Skill (`llm-video-analysis`)
 
-> **视频拆解云端分析** — 输入可公开解析的短视频链接，一键获取带时间戳的口播转写、关键帧拆解、开场话术分析、产品出场定位与拍摄分镜脚本。
+> **短视频与短剧云端分析** · 拆解微信视频号、抖音等平台的公开短视频，提取口播和带时间戳的分镜。也可按集管理红果短剧，对比开场、冲突、反转和片尾悬念。
 >
-> **Cloud Video Analysis** — Turn any publicly accessible short video link into a timestamped scene breakdown with speech transcription, keyframes, opening hook analysis, product appearance timing, and shooting scripts.
+> **Video and Short Drama Analysis** · Transcribe public clips, review scenes by timestamp, and compare verified drama episodes across completed reports.
 
-Powered by **[LLMAnalyzeVideo (czrw.com.cn)](https://www.czrw.com.cn)** · Version `0.3.1` · Published by **北京创智融维科技有限责任公司**
+Powered by **[LLMAnalyzeVideo (czrw.com.cn)](https://www.czrw.com.cn)** · Version `0.4.0` · Published by **北京创智融维科技有限责任公司**
 
 ---
+
+## v0.4.0 剧集工作区
+
+1. 用红果公开分享链接导入目录，先核对剧名、目标集号和预览集号。分享页可能只有试看，不能据此认定正片。
+2. 在 [剧集工作区](https://www.czrw.com.cn/series) 或支持剧集接口的桌面客户端中，逐集确认有权使用的完整片源。上传和启动分析需要分别确认。
+3. 查看逐集报价和总积分上限，确认后才启动批次。可以暂停后续派发，查看进度和已完成报告。
+4. 对比已完成集数的黄金三秒、人物关系、反转和片尾悬念。汇总时会列出缺集。
+
+[剧集操作与恢复说明](skills/llm-video-analysis/references/series.md) · 桌面剧集接口需要服务端启用。若客户端无法获取目录，请使用网站剧集工作区，避免将短剧链接提交为普通视频。
 
 ## 核心能力 / Key Capabilities
 
@@ -47,15 +56,18 @@ hermes skills install Yanglane2021/llm-video-analysis-skill
 
 ### 5. OpenAI Codex / 手动导入
 
-从本仓库的 [GitHub Releases](https://github.com/Yanglane2021/llm-video-analysis-skill/releases) 下载 `llm-video-analysis-0.3.1-codex.zip`，解压至 Codex 的 `skills/` 目录即可。
+从本仓库的 [GitHub Releases](https://github.com/Yanglane2021/llm-video-analysis-skill/releases/tag/v0.4.0) 下载 `llm-video-analysis-0.4.0-codex.zip`，解压至 Codex 的 `skills/` 目录即可。
 
 ### 6. 腾讯 WorkBuddy / SkillHub
 
-从 [GitHub Releases](https://github.com/Yanglane2021/llm-video-analysis-skill/releases) 下载 `llm-video-analysis-0.3.1.zip`，在 WorkBuddy 桌面端「专家·技能·连接器 → 导入技能」中直接导入。
+从 [GitHub Releases](https://github.com/Yanglane2021/llm-video-analysis-skill/releases/tag/v0.4.0) 下载 `llm-video-analysis-0.4.0.zip`，在 WorkBuddy 桌面端「专家·技能·连接器 → 导入技能」中直接导入。
 
 ---
 
 ## 使用示例 / Example Prompts
+
+- “查一下我的剧集项目，列出哪些集已经有报告，哪些还缺正片。”
+- “对比已分析的前十集，按集号列出第一个反转和结尾悬念，给出时间戳。”
 
 - “帮我拆解这条视频号公开链接，列出每一段的时间戳、口播和画面。”
 - “这条产品视频开头怎么吸引观众？产品第一次出现在哪一秒？请指出对应的关键帧。”
@@ -67,7 +79,7 @@ hermes skills install Yanglane2021/llm-video-analysis-skill
 ## 运行环境与计费说明 / Requirements & Billing
 
 - **运行环境**：Python 3.12，支持 macOS（Apple Silicon 原生二进制；Intel macOS 支持 `--allow-source-build`）与 Windows x64。
-- **账号与计费**：需登录 [LLMAnalyzeVideo](https://www.czrw.com.cn) 账号；云端分析或预处理按每开始一分钟 100 积分计费（单条最多处理前 5 分钟），查询历史报告与任务状态免费。
+- **账号与计费**：需登录 [LLMAnalyzeVideo](https://www.czrw.com.cn) 账号；普通短视频最多处理前 5 分钟，预处理和分析以账号当前报价为准。剧集按每集开始的分钟数分别计费，单集最长 10 分钟。导入目录、查询任务和读取已有报告不启动新的付费分析。
 - **详细文档**：
   - 技能指令：[skills/llm-video-analysis/SKILL.md](skills/llm-video-analysis/SKILL.md)
   - 隐私与认证说明：[skills/llm-video-analysis/references/privacy-and-auth.md](skills/llm-video-analysis/references/privacy-and-auth.md)

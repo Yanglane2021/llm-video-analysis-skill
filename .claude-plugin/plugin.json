@@ -1,7 +1,7 @@
 {
   "name": "llm-video-analysis",
-  "version": "0.3.1",
-  "description": "Use for short video analysis, speech transcription, or a timestamped scene breakdown from a publicly accessible video link. Review keyframes and dialogue, draft a shooting script, or retrieve a past LLMAnalyzeVideo report.",
+  "version": "0.4.0",
+  "description": "Analyze public short videos from WeChat Channels and Douyin, review verified Hongguo drama episodes, and compare plot twists and cliffhangers across completed reports.",
   "author": {
     "name": "北京创智融维科技有限责任公司",
     "url": "https://www.czrw.com.cn"
@@ -16,7 +16,9 @@
     "storyboard",
     "shooting-script",
     "keyframes",
-    "agent-skill"
+    "agent-skill",
+    "short-drama",
+    "episode-analysis"
   ],
   "skills": [
     "./skills/llm-video-analysis"
